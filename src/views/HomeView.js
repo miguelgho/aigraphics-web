@@ -4,6 +4,7 @@ import ProductCatalog from "@/components/ProductCatalog";
 import GoogleReviews from "@/components/GoogleReviews";
 import FAQSection from "@/components/FAQSection";
 import StatsCounter from "@/components/StatsCounter";
+import ServiceLinks from "@/components/ServiceLinks";
 import QuoteButton from "@/components/QuoteButton";
 import Link from "next/link";
 import { getProducts } from "@/data/products";
@@ -99,6 +100,9 @@ export default async function HomeView({ lang }) {
       {/* Las 4 líneas de servicio del roll-up, en versión corta */}
       <ServicesSection lang={lang} />
 
+      {/* Enlaces de texto a todas las páginas (para clientes y para que Google las encuentre) */}
+      <ServiceLinks lang={lang} showLocal />
+
       {/* Servicio nuevo: diseño de páginas web */}
       <section className="px-4">
         <div className="max-w-7xl mx-auto bg-print-ink text-white rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
@@ -124,7 +128,7 @@ export default async function HomeView({ lang }) {
       <FAQSection lang={lang} />
 
       {/* Cierre: último llamado a cotizar */}
-      <section className="px-4 pb-6">
+      <section data-cta-area="home_cta" className="px-4 pb-6">
         <div className="max-w-4xl mx-auto text-center bg-white rounded-3xl border border-gray-100 shadow-sm px-6 py-10">
           <p className="font-display font-bold uppercase text-print-ink text-3xl sm:text-5xl">
             {t.ctaTitle}

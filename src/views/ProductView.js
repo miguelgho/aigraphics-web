@@ -209,7 +209,7 @@ export default async function ProductView({ slug, lang }) {
       />
 
       {/* Encabezado del producto */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-14">
+      <section data-cta-area="product_page" className="max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-14">
         <nav className="text-sm text-gray-500 mb-8" aria-label={t.breadcrumb}>
           <Link
             href={path("home", lang)}

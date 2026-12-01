@@ -13,6 +13,14 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      // Sin "www" → con "www", con 301 (por si el dominio sin www llega a la app en vez de
+      // redirigirse en Vercel > Domains).
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "aigraphicsfl.com" }],
+        destination: "https://www.aigraphicsfl.com/:path*",
+        statusCode: 301,
+      },
       ...spanishMoves.map(([source, destination]) => ({
         source,
         destination,

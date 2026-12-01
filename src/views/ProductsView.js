@@ -1,4 +1,5 @@
 import ProductCatalog from "@/components/ProductCatalog";
+import ServiceLinks from "@/components/ServiceLinks";
 import { getCategories, getProducts } from "@/data/products";
 import { pageMetadata } from "@/lib/i18n";
 
@@ -45,6 +46,9 @@ export default function ProductsView({ lang, category }) {
         headingLevel="h1"
         initialCategory={initialCategory}
       />
+      <div className="bg-white">
+        <ServiceLinks lang={lang} />
+      </div>
     </div>
   );
 }

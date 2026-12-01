@@ -378,7 +378,10 @@ export default function Navbar({ lang = "en" }) {
       </div>
 
       {isOpen && (
-        <div className="lg:hidden bg-white border-b border-gray-100 px-4 pt-2 pb-6 shadow-lg max-h-[calc(100vh-5rem)] overflow-y-auto">
+        <div
+          data-cta-area="mobile_menu"
+          className="lg:hidden bg-white border-b border-gray-100 px-4 pt-2 pb-6 shadow-lg max-h-[calc(100vh-5rem)] overflow-y-auto"
+        >
           <Link
             href={path("home", lang)}
             onClick={closeAll}

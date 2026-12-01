@@ -1,7 +1,17 @@
 import { getProducts } from "@/data/products";
 import { ROUTES, absoluteUrl, productPath } from "@/lib/i18n";
+import {
+  PAGE_UPDATED,
+  PRODUCTS_UPDATED,
+  PRODUCT_UPDATED,
+  latest,
+} from "@/lib/lastModified";
+import { getTrabajos } from "@/sanity/trabajos";
 
-// Se genera solo: cada página en inglés y en español, enlazadas entre sí (hreflang).
+// Se genera solo: cada página en inglés y en español, enlazadas entre sí (hreflang),
+// con la fecha real del último cambio (lastmod). Se actualiza cada hora.
+export const revalidate = 3600;
+
 const priorities = {
   home: 1.0,
   products: 0.9,
@@ -11,12 +21,17 @@ const priorities = {
   contact: 0.5,
 };
 
-export default function sitemap() {
-  const now = new Date();
-  const entry = (paths, priority) =>
+export default async function sitemap() {
+  const trabajos = await getTrabajos("es");
+  const photoDates = (productId) =>
+    trabajos
+      .filter((t) => !productId || t.producto === productId)
+      .map((t) => t.updatedAt);
+
+  const entry = (paths, priority, lastModified) =>
     ["en", "es"].map((lang) => ({
       url: absoluteUrl(paths[lang]),
-      lastModified: now,
+      lastModified,
       priority:
         lang === "en" ? priority : Math.round((priority - 0.1) * 10) / 10,
       alternates: {
@@ -30,12 +45,22 @@ export default function sitemap() {
 
   return [
     ...Object.entries(priorities).flatMap(([page, priority]) =>
-      entry(ROUTES[page], priority),
+      entry(
+        ROUTES[page],
+        priority,
+        page === "portfolio"
+          ? latest(PAGE_UPDATED[page], ...photoDates())
+          : latest(PAGE_UPDATED[page]),
+      ),
     ),
     ...getProducts("en").flatMap((product) =>
       entry(
         { en: productPath(product, "en"), es: productPath(product, "es") },
         0.8,
+        latest(
+          PRODUCT_UPDATED[product.id] ?? PRODUCTS_UPDATED,
+          ...photoDates(product.id),
+        ),
       ),
     ),
   ];

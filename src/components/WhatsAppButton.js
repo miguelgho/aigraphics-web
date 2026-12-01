@@ -7,11 +7,11 @@ import { useEffect, useState } from "react";
 const copy = {
   en: {
     message: "Hi Ai Graphics, I'd like information about your services.",
-    label: "WhatsApp",
+    label: "Contact us",
   },
   es: {
     message: "Hola Ai Graphics, quiero información sobre sus servicios.",
-    label: "WhatsApp",
+    label: "Contáctanos",
   },
 };
 
@@ -38,6 +38,7 @@ export default function WhatsAppButton({ lang = "en" }) {
       }`}
       tabIndex={visible ? 0 : -1}
       aria-label={t.label}
+      data-cta-area="floating_button"
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"

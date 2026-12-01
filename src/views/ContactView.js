@@ -17,7 +17,7 @@ const copy = {
       "The fastest way: message us on WhatsApp, call or text. We reply the same day.",
     quickMessage: "Hi Ai Graphics, I'd like a free quote.",
     whatsapp: "WhatsApp",
-    whatsappHint: "Fastest reply",
+    whatsappHint: "Chat with us",
     call: "Call",
     callHint: "Talk to us now",
     text: "Text",
@@ -58,7 +58,7 @@ const copy = {
       "Lo más rápido: escríbenos por WhatsApp, llámanos o mándanos un texto. Respondemos el mismo día.",
     quickMessage: "Hola Ai Graphics, quiero una cotización gratis.",
     whatsapp: "WhatsApp",
-    whatsappHint: "Respuesta más rápida",
+    whatsappHint: "Escríbenos",
     call: "Llamar",
     callHint: "Habla con nosotros",
     text: "Texto",
@@ -137,7 +137,7 @@ export default function ContactView({ lang }) {
         </p>
 
         {/* Contacto directo primero: es lo que más usan los clientes */}
-        <div className="grid grid-cols-3 gap-3 mb-6">
+        <div data-cta-area="contact_page" className="grid grid-cols-3 gap-3 mb-6">
           <ContactTile
             href={`https://wa.me/13059705085?text=${message}`}
             color="bg-[#25D366]"

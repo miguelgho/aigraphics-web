@@ -10,7 +10,7 @@ const builder = client ? createImageUrlBuilder(client) : null;
 
 const TRABAJOS_QUERY = `*[_type == "trabajo" && count(fotos) > 0]
   | order(destacado desc, fecha desc, _createdAt desc) {
-    _id, titulo, tituloEn, categoria, producto, descripcion, descripcionEn,
+    _id, _updatedAt, titulo, tituloEn, categoria, producto, descripcion, descripcionEn,
     fotos[]{ asset, hotspot, crop, alt }
   }`;
 
@@ -27,6 +27,7 @@ export async function getTrabajos(lang = "es") {
     );
     return docs.map((doc) => ({
       id: doc._id,
+      updatedAt: doc._updatedAt ?? null,
       titulo: (lang === "en" && doc.tituloEn) || doc.titulo,
       categoria: doc.categoria,
       producto: doc.producto ?? null,
