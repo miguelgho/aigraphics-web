@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import SectionHeading, { SECTION } from "@/components/SectionHeading";
 
 // Contador con los números reales del negocio. Cuando la sección aparece en pantalla,
 // cada número sube desde 0 hasta su valor, uno tras otro.
@@ -53,7 +54,10 @@ export default function StatsCounter({ stats, lang = "en" }) {
         const next = {};
         let done = true;
         KEYS.forEach((key, i) => {
-          const p = Math.min(Math.max((now - start - i * STAGGER) / DURATION, 0), 1);
+          const p = Math.min(
+            Math.max((now - start - i * STAGGER) / DURATION, 0),
+            1,
+          );
           if (p < 1) done = false;
           next[key] = Math.round(stats[key] * easeOut(p));
         });
@@ -81,12 +85,10 @@ export default function StatsCounter({ stats, lang = "en" }) {
   const locale = lang === "en" ? "en-US" : "es-US";
 
   return (
-    <section ref={ref} className="px-4">
+    <section ref={ref} className={SECTION}>
+      <SectionHeading title={t.title} />
       <div className="max-w-7xl mx-auto bg-print-ink rounded-3xl px-6 py-10 sm:py-12">
-        <h2 className="text-center text-white/80 text-xs sm:text-sm font-bold uppercase tracking-[0.2em]">
-          {t.title}
-        </h2>
-        <dl className="grid grid-cols-2 lg:grid-cols-4 gap-y-8 gap-x-4 mt-8">
+        <dl className="grid grid-cols-2 lg:grid-cols-4 gap-y-8 gap-x-4">
           {KEYS.map((key, i) => (
             <div key={key} className="flex flex-col-reverse text-center">
               <dt className="text-gray-300 text-xs sm:text-sm font-semibold uppercase tracking-wider mt-1">

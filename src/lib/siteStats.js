@@ -5,7 +5,12 @@
 const BASE = { customers: 142, orders: 160, garments: 1127, printUnits: 2358 };
 
 // Última lectura conocida, por si el sistema no responde al publicar.
-const LAST_KNOWN = { customers: 46, orders: 52, garments: 473, printUnits: 8516 };
+const LAST_KNOWN = {
+  customers: 46,
+  orders: 52,
+  garments: 473,
+  printUnits: 8516,
+};
 
 const SUPABASE_URL = "https://qgjygixpoptloqbjdskb.supabase.co";
 // Llave pública (publishable): solo permite lo que la base de datos deja ver a visitantes.

@@ -4,7 +4,7 @@ import ProductCatalog from "@/components/ProductCatalog";
 import GoogleReviews from "@/components/GoogleReviews";
 import FAQSection from "@/components/FAQSection";
 import StatsCounter from "@/components/StatsCounter";
-import ServiceLinks from "@/components/ServiceLinks";
+import SectionHeading, { SECTION } from "@/components/SectionHeading";
 import QuoteButton from "@/components/QuoteButton";
 import Link from "next/link";
 import { getProducts } from "@/data/products";
@@ -69,11 +69,11 @@ export default async function HomeView({ lang }) {
   ).filter(Boolean);
 
   return (
-    <div className="space-y-10 sm:space-y-12">
-      {/* Hero: Uniformes | Gran Formato */}
+    <div>
+      {/* 1. Portada: Uniformes | Gran Formato */}
       <HeroSection lang={lang} />
 
-      {/* Lo más vendido, justo después de la portada */}
+      {/* 2. Lo más vendido */}
       <ProductCatalog
         lang={lang}
         products={bestSellers}
@@ -81,7 +81,7 @@ export default async function HomeView({ lang }) {
         subtitle={t.featuredSubtitle}
         compact
       >
-        <div className="text-center mt-8 sm:mt-12">
+        <div className="text-center mt-8 sm:mt-10">
           <Link
             href={path("products", lang)}
             className="inline-block px-7 py-4 rounded-xl bg-white text-print-cyan-dark font-bold border-2 border-print-cyan hover:bg-print-cyan hover:text-white transition-all"
@@ -91,20 +91,17 @@ export default async function HomeView({ lang }) {
         </div>
       </ProductCatalog>
 
-      {/* Números reales del taller (suben solos con cada pedido nuevo) */}
-      <StatsCounter stats={stats} lang={lang} />
-
-      {/* Reseñas oficiales de Google (Places API) */}
-      <GoogleReviews data={reviews} lang={lang} />
-
-      {/* Las 4 líneas de servicio del roll-up, en versión corta */}
+      {/* 3. Las 4 líneas de servicio */}
       <ServicesSection lang={lang} />
 
-      {/* Enlaces de texto a todas las páginas (para clientes y para que Google las encuentre) */}
-      <ServiceLinks lang={lang} showLocal />
+      {/* 4. Números reales del taller (suben solos con cada pedido nuevo) */}
+      <StatsCounter stats={stats} lang={lang} />
 
-      {/* Servicio nuevo: diseño de páginas web */}
-      <section className="px-4">
+      {/* 5. Reseñas oficiales de Google (Places API) */}
+      <GoogleReviews data={reviews} lang={lang} />
+
+      {/* 6. Servicio nuevo: diseño de páginas web */}
+      <section className={SECTION}>
         <div className="max-w-7xl mx-auto bg-print-ink text-white rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
           <div>
             <span className="brand-ribbon bg-print-magenta text-base">
@@ -124,28 +121,23 @@ export default async function HomeView({ lang }) {
         </div>
       </section>
 
-      {/* Preguntas frecuentes (se abren al tocarlas) */}
+      {/* 7. Preguntas frecuentes (se abren al tocarlas) */}
       <FAQSection lang={lang} />
 
-      {/* Cierre: último llamado a cotizar */}
-      <section data-cta-area="home_cta" className="px-4 pb-6">
-        <div className="max-w-4xl mx-auto text-center bg-white rounded-3xl border border-gray-100 shadow-sm px-6 py-10">
-          <p className="font-display font-bold uppercase text-print-ink text-3xl sm:text-5xl">
-            {t.ctaTitle}
+      {/* 8. Cierre: último llamado a cotizar */}
+      <section data-cta-area="home_cta" className={SECTION}>
+        <SectionHeading title={t.ctaTitle} subtitle={t.ctaText} />
+        <div className="flex flex-col items-center gap-3">
+          <QuoteButton lang={lang} label={t.ctaButton} size="xl" />
+          <p className="text-print-dark text-sm">
+            {t.orCall}{" "}
+            <a
+              href="tel:+13059705085"
+              className="font-bold text-print-ink underline underline-offset-4 decoration-print-magenta hover:text-print-magenta-dark"
+            >
+              (305) 970-5085
+            </a>
           </p>
-          <p className="text-print-dark mt-3 max-w-xl mx-auto">{t.ctaText}</p>
-          <div className="flex flex-col items-center gap-3 mt-7">
-            <QuoteButton lang={lang} label={t.ctaButton} size="xl" />
-            <p className="text-print-dark text-sm">
-              {t.orCall}{" "}
-              <a
-                href="tel:+13059705085"
-                className="font-bold text-print-ink underline underline-offset-4 decoration-print-magenta hover:text-print-magenta-dark"
-              >
-                (305) 970-5085
-              </a>
-            </p>
-          </div>
         </div>
       </section>
     </div>

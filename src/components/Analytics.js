@@ -4,7 +4,7 @@ import Script from "next/script";
 import { useEffect } from "react";
 
 const GA_ID = "G-72KGPBRDY2";
-// Píxel de conversiones de OpenAI Ads (anuncios de ChatGPT).
+// Píxel de conversiones de OpenAI Ads (anuncios de ChatGPT). Modo debug solo con ?ga_debug=1, igual que GA4.
 const OAIQ_PIXEL_ID = "F4w7JRAcXs5feBxRikgUGp";
 
 // Conversión para OpenAI Ads cuando alguien nos contacta. Sin datos personales del cliente.
@@ -121,7 +121,7 @@ var f=d.getElementsByTagName(s)[0];
 f.parentNode.insertBefore(j,f);
 }(window,document,"script",
 "https://bzrcdn.openai.com/sdk/oaiq.min.js");
-oaiq("init",{pixelId:"${OAIQ_PIXEL_ID}",debug:true});`}
+oaiq("init",{pixelId:"${OAIQ_PIXEL_ID}",debug:/[?&]ga_debug=1/.test(location.search)});`}
       </Script>
       {CLARITY_ID && (
         <Script id="clarity-init" strategy="afterInteractive">

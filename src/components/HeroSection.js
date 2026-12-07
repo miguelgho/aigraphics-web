@@ -122,7 +122,10 @@ function CropMarks() {
 export default function HeroSection({ lang = "en" }) {
   const t = copy[lang];
   return (
-    <section data-cta-area="hero" className="relative brand-dots overflow-hidden px-4 sm:px-6 lg:px-8 pt-12 pb-16 lg:pt-16 lg:pb-20">
+    <section
+      data-cta-area="hero"
+      className="relative brand-dots overflow-hidden px-4 sm:px-6 lg:px-8 pt-12 pb-16 lg:pt-16 lg:pb-20"
+    >
       <div className="max-w-7xl mx-auto">
         {/* Titular */}
         <div className="text-center max-w-6xl mx-auto">
@@ -220,7 +223,7 @@ export default function HeroSection({ lang = "en" }) {
           {t.promises.map((p, i) => (
             <li
               key={p.title}
-              className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 text-center lg:text-left"
+              className="bg-white rounded-3xl border border-gray-100 shadow-sm p-5 text-center lg:text-left"
             >
               <p
                 className={`font-display font-bold uppercase text-xl ${

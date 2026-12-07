@@ -405,7 +405,7 @@ export default function WebDesignView({ lang }) {
       {/* Paquetes */}
       <section
         id="precios"
-        className="max-w-7xl mx-auto px-4 sm:px-6 py-16 scroll-mt-24"
+        className="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16 scroll-mt-24"
       >
         <div className="text-center mb-12">
           <h2 className="font-display font-bold uppercase text-print-cyan text-4xl md:text-5xl">
@@ -524,7 +524,7 @@ export default function WebDesignView({ lang }) {
       </section>
 
       {/* Proceso */}
-      <section className="bg-white py-16 px-4 sm:px-6">
+      <section className="bg-white py-12 sm:py-16 px-4 sm:px-6">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-12">
             <h2 className="font-display font-bold uppercase text-print-cyan text-4xl md:text-5xl">
@@ -561,7 +561,7 @@ export default function WebDesignView({ lang }) {
       </section>
 
       {/* Ejemplos */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-16">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
         <div className="text-center mb-10">
           <h2 className="font-display font-bold uppercase text-print-cyan text-4xl md:text-5xl">
             {t.examplesTitle}
@@ -623,7 +623,7 @@ export default function WebDesignView({ lang }) {
       </section>
 
       {/* Preguntas frecuentes */}
-      <section className="bg-white py-16 px-4 sm:px-6">
+      <section className="bg-white py-12 sm:py-16 px-4 sm:px-6">
         <div className="max-w-4xl mx-auto">
           <h2 className="font-display font-bold uppercase text-print-cyan text-4xl md:text-5xl text-center">
             {t.faqTitle}

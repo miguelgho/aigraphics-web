@@ -3,6 +3,7 @@ import { PhoneIcon, WhatsAppIcon } from "@/components/QuoteButton";
 import Link from "next/link";
 import { theme } from "@/lib/theme";
 import BrandIcon from "@/components/BrandIcon";
+import SectionHeading from "@/components/SectionHeading";
 import { pageMetadata, path } from "@/lib/i18n";
 
 const copy = {
@@ -104,7 +105,7 @@ function ContactTile({ href, color, icon, title, hint, external }) {
     <a
       href={href}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      className={`flex flex-col items-center justify-center text-center rounded-2xl px-2 py-5 sm:py-6 text-white shadow-lg hover:-translate-y-0.5 hover:shadow-xl transition-all ${color}`}
+      className={`flex flex-col items-center justify-center text-center rounded-xl px-2 py-5 sm:py-6 text-white shadow-lg hover:-translate-y-0.5 hover:shadow-xl transition-all ${color}`}
     >
       {icon}
       <span className="font-bold text-base sm:text-lg mt-2">{title}</span>
@@ -119,7 +120,7 @@ export default function ContactView({ lang }) {
   const t = copy[lang];
   const message = encodeURIComponent(t.quickMessage);
   return (
-    <div className="brand-dots py-8 sm:py-16 px-4 sm:px-6 font-sans">
+    <div className="brand-dots py-12 sm:py-16 px-4 sm:px-6 font-sans">
       <div className="max-w-3xl mx-auto bg-white p-5 sm:p-10 rounded-3xl shadow-sm border border-gray-100">
         <Link
           href={path("home", lang)}
@@ -128,16 +129,18 @@ export default function ContactView({ lang }) {
           {t.back}
         </Link>
 
-        <h1 className="font-display text-5xl font-bold text-print-dark mb-2 text-center uppercase">
-          {t.title1}{" "}
-          <span className="text-print-magenta italic">{t.title2}</span>
-        </h1>
-        <p className="text-gray-600 text-center mb-6 text-sm sm:text-base">
-          {t.intro}
-        </p>
+        <SectionHeading
+          level="h1"
+          title={`${t.title1} ${t.title2}`}
+          subtitle={t.intro}
+          className="mb-6"
+        />
 
         {/* Contacto directo primero: es lo que más usan los clientes */}
-        <div data-cta-area="contact_page" className="grid grid-cols-3 gap-3 mb-6">
+        <div
+          data-cta-area="contact_page"
+          className="grid grid-cols-3 gap-3 mb-6"
+        >
           <ContactTile
             href={`https://wa.me/13059705085?text=${message}`}
             color="bg-[#25D366]"
@@ -248,7 +251,10 @@ export default function ContactView({ lang }) {
             ></textarea>
           </div>
 
-          <button type="submit" className={theme.btnPrimary}>
+          <button
+            type="submit"
+            className="w-full sm:w-auto px-7 py-4 rounded-xl bg-print-magenta text-white font-bold text-base hover:bg-print-magenta-dark shadow-lg hover:scale-105 transition-all"
+          >
             {t.submit}
           </button>
         </form>

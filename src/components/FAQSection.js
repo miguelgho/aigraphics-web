@@ -1,3 +1,5 @@
+import SectionHeading, { SECTION } from "@/components/SectionHeading";
+
 const faqs = {
   en: [
     {
@@ -79,18 +81,43 @@ const faqs = {
 
 const copy = {
   en: {
-    badge: "Help Center & FAQs",
     title: "Frequently Asked Questions",
     subtitle:
       "Everything you need to know about embroidery, DTF printing, uniforms, vectorizing and delivery in Homestead and Miami.",
   },
   es: {
-    badge: "Centro de Ayuda & FAQs",
     title: "Preguntas Frecuentes",
     subtitle:
       "Todo lo que necesitas saber sobre bordados, impresión DTF, uniformes, vectorización y entregas en Homestead y Miami.",
   },
 };
+
+// Lista de preguntas que se abren al tocarlas (la usan el inicio y las páginas de producto).
+export function FaqList({ faqs }) {
+  return (
+    <div className="max-w-3xl mx-auto space-y-3">
+      {faqs.map((faq) => (
+        <details
+          key={faq.q}
+          className="group bg-white rounded-3xl border border-gray-100 shadow-sm open:shadow-md transition-shadow"
+        >
+          <summary className="flex items-center justify-between gap-4 cursor-pointer list-none p-5 sm:p-6 font-bold text-print-ink text-base sm:text-lg leading-snug">
+            {faq.q}
+            <span
+              className="shrink-0 text-print-magenta text-3xl leading-none transition-transform group-open:rotate-45"
+              aria-hidden="true"
+            >
+              +
+            </span>
+          </summary>
+          <p className="px-5 sm:px-6 pb-5 sm:pb-6 -mt-1 text-print-dark text-sm leading-relaxed">
+            {faq.a}
+          </p>
+        </details>
+      ))}
+    </div>
+  );
+}
 
 export default function FAQSection({ lang = "en" }) {
   const t = copy[lang];
@@ -109,49 +136,13 @@ export default function FAQSection({ lang = "en" }) {
   };
 
   return (
-    <section id="faqs" className="py-16 px-4 max-w-6xl mx-auto">
+    <section id="faqs" className={SECTION}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
-
-      <div className="text-center mb-8 sm:mb-12">
-        <span className="inline-block px-3.5 py-1.5 rounded-full bg-print-magenta/10 text-print-magenta-dark text-xs font-bold uppercase tracking-wider mb-2">
-          {t.badge}
-        </span>
-        <h2 className="font-display font-bold uppercase text-print-cyan text-4xl md:text-5xl">
-          {t.title}
-        </h2>
-        <span
-          className="brand-swoosh w-48 max-w-full mx-auto mt-2 mb-4"
-          aria-hidden="true"
-        />
-        <p className="text-gray-600 text-sm sm:text-base max-w-2xl mx-auto">
-          {t.subtitle}
-        </p>
-      </div>
-
-      <div className="max-w-3xl mx-auto space-y-3">
-        {faqs[lang].map((faq) => (
-          <details
-            key={faq.q}
-            className="group bg-white rounded-2xl border border-gray-100 shadow-sm open:shadow-md transition-shadow"
-          >
-            <summary className="flex items-center justify-between gap-4 cursor-pointer list-none p-5 sm:p-6 font-bold text-gray-900 text-base sm:text-lg leading-snug">
-              {faq.q}
-              <span
-                className="shrink-0 text-print-magenta text-3xl leading-none transition-transform group-open:rotate-45"
-                aria-hidden="true"
-              >
-                +
-              </span>
-            </summary>
-            <p className="px-5 sm:px-6 pb-5 sm:pb-6 -mt-1 text-gray-600 text-sm leading-relaxed">
-              {faq.a}
-            </p>
-          </details>
-        ))}
-      </div>
+      <SectionHeading title={t.title} subtitle={t.subtitle} />
+      <FaqList faqs={faqs[lang]} />
     </section>
   );
 }

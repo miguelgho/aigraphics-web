@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import ProductCatalog from "@/components/ProductCatalog";
 import QuoteButton from "@/components/QuoteButton";
 import BrandIcon from "@/components/BrandIcon";
+import SectionHeading, { SECTION } from "@/components/SectionHeading";
+import { FaqList } from "@/components/FAQSection";
 import { getCategories, getProductBySlug, getProducts } from "@/data/products";
 import { getTrabajos } from "@/sanity/trabajos";
 import { SITE_URL } from "@/lib/site";
@@ -209,7 +211,10 @@ export default async function ProductView({ slug, lang }) {
       />
 
       {/* Encabezado del producto */}
-      <section data-cta-area="product_page" className="max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-14">
+      <section
+        data-cta-area="product_page"
+        className="max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-12 sm:pb-16"
+      >
         <nav className="text-sm text-gray-500 mb-8" aria-label={t.breadcrumb}>
           <Link
             href={path("home", lang)}
@@ -305,25 +310,16 @@ export default async function ProductView({ slug, lang }) {
 
       {/* Modelos de prenda y usos (solo los productos que los tienen) */}
       {(product.styles || product.uses) && (
-        <section className="py-14 px-4 sm:px-6">
+        <section className={SECTION}>
           <div className="max-w-7xl mx-auto">
             {product.styles && (
               <>
-                <h2 className="font-display font-bold uppercase text-print-cyan text-3xl md:text-4xl text-center">
-                  {t.stylesTitle}
-                </h2>
-                <span
-                  className="brand-swoosh w-40 max-w-full mx-auto mt-2 mb-4"
-                  aria-hidden="true"
-                />
-                <p className="text-center text-print-dark text-sm max-w-2xl mx-auto mb-8">
-                  {t.stylesNote}
-                </p>
+                <SectionHeading title={t.stylesTitle} subtitle={t.stylesNote} />
                 <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                   {product.styles.map((style) => (
                     <li
                       key={style.code}
-                      className="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm"
+                      className="bg-white rounded-3xl p-6 border border-gray-100 shadow-sm"
                     >
                       <h3 className="font-bold text-print-ink">{style.code}</h3>
                       <p className="text-sm text-print-dark mt-2 leading-relaxed">
@@ -336,9 +332,9 @@ export default async function ProductView({ slug, lang }) {
             )}
             {product.uses && (
               <div className="mt-12 text-center">
-                <h2 className="font-display font-bold uppercase text-print-ink text-2xl md:text-3xl">
+                <h3 className="font-display font-bold uppercase text-print-ink text-2xl md:text-3xl">
                   {t.usesTitle}
-                </h2>
+                </h3>
                 <ul className="flex flex-wrap justify-center gap-2 mt-5">
                   {product.uses[lang].map((use) => (
                     <li
@@ -357,15 +353,9 @@ export default async function ProductView({ slug, lang }) {
 
       {/* Galería */}
       {photos.length > 1 && (
-        <section className="bg-white py-14 px-4 sm:px-6">
+        <section className={`bg-white ${SECTION}`}>
           <div className="max-w-7xl mx-auto">
-            <h2 className="font-display font-bold uppercase text-print-cyan text-3xl md:text-4xl text-center">
-              {t.gallery}
-            </h2>
-            <span
-              className="brand-swoosh w-40 max-w-full mx-auto mt-2 mb-10"
-              aria-hidden="true"
-            />
+            <SectionHeading title={t.gallery} />
             <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
               {photos.map((photo) => (
                 <div
@@ -387,15 +377,9 @@ export default async function ProductView({ slug, lang }) {
       )}
 
       {/* Cómo pedir */}
-      <section className="py-14 px-4 sm:px-6">
+      <section className={SECTION}>
         <div className="max-w-5xl mx-auto">
-          <h2 className="font-display font-bold uppercase text-print-cyan text-3xl md:text-4xl text-center">
-            {t.howTitle}
-          </h2>
-          <span
-            className="brand-swoosh w-40 max-w-full mx-auto mt-2 mb-10"
-            aria-hidden="true"
-          />
+          <SectionHeading title={t.howTitle} />
           <ol className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {t.steps.map((step, i) => (
               <li
@@ -431,37 +415,9 @@ export default async function ProductView({ slug, lang }) {
       </section>
 
       {faqs.length > 0 && (
-        <section className="pb-14 px-4 sm:px-6">
-          <div className="max-w-3xl mx-auto">
-            <h2 className="font-display font-bold uppercase text-print-cyan text-3xl md:text-4xl text-center">
-              {t.faqTitle}
-            </h2>
-            <span
-              className="brand-swoosh w-40 max-w-full mx-auto mt-2 mb-8"
-              aria-hidden="true"
-            />
-            <div className="space-y-3">
-              {faqs.map((faq) => (
-                <details
-                  key={faq.q}
-                  className="group bg-white rounded-2xl border border-gray-100 shadow-sm"
-                >
-                  <summary className="flex items-center justify-between gap-4 cursor-pointer list-none p-5 font-bold text-print-ink">
-                    {faq.q}
-                    <span
-                      className="text-print-magenta text-2xl leading-none transition-transform group-open:rotate-45"
-                      aria-hidden="true"
-                    >
-                      +
-                    </span>
-                  </summary>
-                  <p className="px-5 pb-5 -mt-1 text-sm text-print-dark leading-relaxed">
-                    {faq.a}
-                  </p>
-                </details>
-              ))}
-            </div>
-          </div>
+        <section className={`bg-white ${SECTION}`}>
+          <SectionHeading title={t.faqTitle} />
+          <FaqList faqs={faqs} />
         </section>
       )}
 

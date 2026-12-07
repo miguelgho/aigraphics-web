@@ -9,6 +9,11 @@ export const googleReviewsLinks = {
   writeReview: `https://search.google.com/local/writereview?placeid=${PLACE_ID}`,
 };
 
+// Google a veces entrega el texto con barras invertidas antes de la puntuación ("Graphics\\!", "results\\.").
+// Se quitan para mostrar el texto como lo escribió el cliente.
+export const cleanReviewText = (text) =>
+  text.replace(/\\+(?=[^\sA-Za-z0-9])/g, "");
+
 // Devuelve { rating, total, mapsUrl, reviews[] } o null si no está configurado o falla.
 // "lang" solo cambia textos de Google como "hace 2 meses"; las reseñas se muestran como se escribieron.
 export async function getGoogleReviews(lang = "en") {
@@ -44,7 +49,7 @@ export async function getGoogleReviews(lang = "en") {
         photo: review.authorAttribution?.photoUri ?? null,
         rating: review.rating ?? 0,
         // Texto tal como lo escribió el cliente (sin traducir).
-        text: (review.originalText ?? review.text)?.text ?? "",
+        text: cleanReviewText((review.originalText ?? review.text)?.text ?? ""),
         time: review.relativePublishTimeDescription ?? "",
       })),
     };
