@@ -4,6 +4,16 @@ import Script from "next/script";
 import { useEffect } from "react";
 
 const GA_ID = "G-72KGPBRDY2";
+// Píxel de conversiones de OpenAI Ads (anuncios de ChatGPT).
+const OAIQ_PIXEL_ID = "F4w7JRAcXs5feBxRikgUGp";
+
+// Conversión para OpenAI Ads cuando alguien nos contacta. Sin datos personales del cliente.
+// Si el script no cargó (bloqueadores, red), no hace nada.
+function trackAdsLead() {
+  if (typeof window !== "undefined" && window.oaiq) {
+    window.oaiq("measure", "lead_created", { type: "customer_action" });
+  }
+}
 // Microsoft Clarity: mapas de calor y grabaciones de visitas (clarity.microsoft.com).
 const CLARITY_ID = "";
 
@@ -36,9 +46,13 @@ export default function Analytics() {
   // Se escucha en fase de captura: así cuenta el clic aunque algún componente detenga su propagación
   // (por ejemplo, la ventana de "Cotiza gratis").
   useEffect(() => {
+    // GA4 y OpenAI Ads son independientes: si uno no cargó, el otro igual mide.
+    const gtag = (...args) => {
+      if (typeof window.gtag === "function") window.gtag(...args);
+    };
     const handler = (e) => {
       const link = e.target.closest && e.target.closest("a[href]");
-      if (!link || typeof window.gtag !== "function") return;
+      if (!link) return;
       const href = link.getAttribute("href") || "";
       // "beacon": el evento sale aunque el celular cambie enseguida a la app de llamadas o mensajes.
       const params = {
@@ -47,15 +61,17 @@ export default function Analytics() {
         ...contactParams(link),
       };
       if (href.includes("wa.me")) {
-        window.gtag("event", "whatsapp_click", params);
+        gtag("event", "whatsapp_click", params);
+        trackAdsLead();
       } else if (href.startsWith("tel:")) {
-        window.gtag("event", "phone_click", params);
+        gtag("event", "phone_click", params);
+        trackAdsLead();
       } else if (href.startsWith("sms:")) {
-        window.gtag("event", "sms_click", params);
+        gtag("event", "sms_click", params);
       } else if (href.startsWith("mailto:")) {
-        window.gtag("event", "email_click", params);
+        gtag("event", "email_click", params);
       } else if (/instagram\.com|tiktok\.com/.test(href)) {
-        window.gtag("event", "social_click", {
+        gtag("event", "social_click", {
           ...params,
           network: href.includes("tiktok") ? "tiktok" : "instagram",
         });
@@ -64,16 +80,15 @@ export default function Analytics() {
     // Formulario de contacto enviado (cuenta como cliente potencial)
     const onSubmit = (e) => {
       const form = e.target;
-      if (
-        typeof window.gtag !== "function" ||
-        !form.action?.includes("formspree")
-      )
-        return;
-      window.gtag("event", "generate_lead", {
+      // El navegador solo dispara "submit" cuando el formulario pasó su validación
+      // (campos obligatorios llenos y correo válido).
+      if (!form.action?.includes("formspree")) return;
+      gtag("event", "generate_lead", {
         ...contactParams(form),
         form_language: form.elements.language?.value,
         service: form.elements.service?.value,
       });
+      trackAdsLead();
     };
     document.addEventListener("click", handler, true);
     document.addEventListener("submit", onSubmit, true);
@@ -95,6 +110,18 @@ function gtag(){dataLayer.push(arguments);}
 window.gtag = gtag;
 gtag('js', new Date());
 gtag('config', '${GA_ID}', /[?&]ga_debug=1/.test(location.search) ? { debug_mode: true } : {});`}
+      </Script>
+      <Script id="oaiq-init" strategy="afterInteractive">
+        {`!function(w,d,s,u){
+if(w.oaiq)return;
+var q=function(){q.q.push(arguments)};
+q.q=[];w.oaiq=q;
+var j=d.createElement(s);j.async=1;j.src=u;
+var f=d.getElementsByTagName(s)[0];
+f.parentNode.insertBefore(j,f);
+}(window,document,"script",
+"https://bzrcdn.openai.com/sdk/oaiq.min.js");
+oaiq("init",{pixelId:"${OAIQ_PIXEL_ID}",debug:true});`}
       </Script>
       {CLARITY_ID && (
         <Script id="clarity-init" strategy="afterInteractive">
