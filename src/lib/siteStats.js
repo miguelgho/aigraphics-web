@@ -4,12 +4,13 @@
 //   totales (nunca datos de clientes) y se consulta como máximo una vez por hora.
 const BASE = { customers: 142, orders: 160, garments: 1127, printUnits: 2358 };
 
-// Última lectura conocida, por si el sistema no responde al publicar.
+// Última lectura conocida (7 dic 2026), por si el sistema no responde al publicar.
+// La función ya entrega estos números redondeados hacia abajo.
 const LAST_KNOWN = {
-  customers: 46,
-  orders: 52,
-  garments: 473,
-  printUnits: 8516,
+  customers: 70,
+  orders: 80,
+  garments: 810,
+  printUnits: 10700,
 };
 
 const SUPABASE_URL = "https://qgjygixpoptloqbjdskb.supabase.co";
