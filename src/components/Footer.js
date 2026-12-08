@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { BUSINESS_HOURS } from "@/lib/site";
 import BrandIcon from "@/components/BrandIcon";
-import { faqsPath, path } from "@/lib/i18n";
+import { getCategories, getProducts } from "@/data/products";
+import { faqsPath, path, productPath } from "@/lib/i18n";
 
 const copy = {
   en: {
@@ -16,6 +17,14 @@ const copy = {
       ["Contact", "contact"],
     ],
     visits: "Visits by appointment only",
+    productsNav: "All products",
+    more: "Ai Graphics",
+    pages: [
+      ["portfolio", "Portfolio"],
+      ["workshop", "Our Workshop in Homestead"],
+      ["webDesign", "Website Design"],
+      ["contact", "Contact Us & Free Quotes"],
+    ],
   },
   es: {
     callLabel: "Llamar al 305-970-5085",
@@ -29,6 +38,14 @@ const copy = {
       ["Contacto", "contact"],
     ],
     visits: "Visitas con cita previa",
+    productsNav: "Todos los productos",
+    more: "Ai Graphics",
+    pages: [
+      ["portfolio", "Portafolio"],
+      ["workshop", "Nuestro Taller en Homestead"],
+      ["webDesign", "Diseño de Páginas Web"],
+      ["contact", "Contacto y Cotización Gratis"],
+    ],
   },
 };
 
@@ -40,6 +57,13 @@ export default function Footer({ lang = "en" }) {
       : target === "faqs"
         ? faqsPath(lang)
         : path(target, lang);
+
+  const products = getProducts(lang);
+  const groups = getCategories(lang)
+    .filter((c) => c.id !== "all")
+    .map((c) => ({ ...c, items: products.filter((p) => p.category === c.id) }))
+    .filter((g) => g.items.length > 0);
+  const smallLink = "text-xs text-gray-400 hover:text-white";
 
   return (
     <footer className="font-sans text-white">
@@ -72,6 +96,48 @@ export default function Footer({ lang = "en" }) {
           </nav>
         </div>
       </div>
+
+      {/* Enlaces a todas las páginas, por categoría (letra chica) */}
+      <nav
+        aria-label={t.productsNav}
+        className="bg-print-ink border-t border-white/10 py-8 px-4"
+      >
+        <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-x-6 gap-y-6">
+          {groups.map((group) => (
+            <div key={group.id}>
+              <p className="text-xs font-bold uppercase tracking-wider text-gray-300 mb-2">
+                {group.name}
+              </p>
+              <ul className="space-y-1.5">
+                {group.items.map((product) => (
+                  <li key={product.id}>
+                    <Link
+                      href={productPath(product, lang)}
+                      className={smallLink}
+                    >
+                      {product.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+          <div>
+            <p className="text-xs font-bold uppercase tracking-wider text-gray-300 mb-2">
+              {t.more}
+            </p>
+            <ul className="space-y-1.5">
+              {t.pages.map(([page, text]) => (
+                <li key={page}>
+                  <Link href={path(page, lang)} className={smallLink}>
+                    {text}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </nav>
 
       <div className="bg-print-magenta py-3 px-4">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-center gap-x-10 gap-y-1 font-display font-bold italic text-xl sm:text-2xl">

@@ -1,5 +1,6 @@
 import { googleReviewsLinks } from "@/lib/googleReviews";
 import BrandIcon from "@/components/BrandIcon";
+import SectionHeading, { SECTION } from "@/components/SectionHeading";
 
 const copy = {
   en: {
@@ -83,123 +84,118 @@ export default function GoogleReviews({ data, lang = "en" }) {
   const reviews = data?.reviews ?? [];
 
   return (
-    <section id="resenas" className="py-16 px-4 max-w-7xl mx-auto">
-      <div className="text-center mb-10">
-        <h2 className="font-display font-bold uppercase text-print-cyan text-4xl md:text-5xl">
-          {t.title}
-        </h2>
-        <span
-          className="brand-swoosh w-48 max-w-full mx-auto mt-2 mb-4"
-          aria-hidden="true"
-        />
-      </div>
+    <section id="resenas" className={SECTION}>
+      <div className="max-w-7xl mx-auto">
+        <SectionHeading title={t.title} />
 
-      {/* Resumen de calificación */}
-      <div className="bg-print-ink text-white rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 mb-8">
-        <div className="flex items-center gap-5">
-          <span className="w-16 h-16 rounded-full bg-white flex items-center justify-center shrink-0">
-            <GoogleLogo className="w-9 h-9" />
-          </span>
-          {data?.rating ? (
-            <div>
-              <div className="flex items-center gap-3">
-                <span className="font-display font-bold text-5xl leading-none">
-                  {data.rating.toFixed(1)}
-                </span>
-                <Stars value={data.rating} label={t.of5} size="w-6 h-6" />
+        {/* Resumen de calificación */}
+        <div className="bg-print-ink text-white rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 mb-8">
+          <div className="flex items-center gap-5">
+            <span className="w-16 h-16 rounded-full bg-white flex items-center justify-center shrink-0">
+              <GoogleLogo className="w-9 h-9" />
+            </span>
+            {data?.rating ? (
+              <div>
+                <div className="flex items-center gap-3">
+                  <span className="font-display font-bold text-5xl leading-none">
+                    {data.rating.toFixed(1)}
+                  </span>
+                  <Stars value={data.rating} label={t.of5} size="w-6 h-6" />
+                </div>
+                <p className="text-gray-300 text-sm mt-1">
+                  {data.total} {t.reviews}
+                </p>
               </div>
-              <p className="text-gray-300 text-sm mt-1">
-                {data.total} {t.reviews}
-              </p>
-            </div>
-          ) : (
-            <div>
-              <p className="font-display font-bold uppercase text-2xl">
-                {t.fallbackTitle}
-              </p>
-              <p className="text-gray-300 text-sm mt-1">{t.fallbackText}</p>
-            </div>
-          )}
-        </div>
-        <div className="flex flex-wrap gap-3 justify-center">
-          <a
-            href={mapsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-5 py-3 rounded-xl bg-white text-print-ink text-sm font-bold hover:bg-gray-100 transition-colors"
-          >
-            {t.seeAll}
-          </a>
-          {googleReviewsLinks.writeReview && (
+            ) : (
+              <div>
+                <p className="font-display font-bold uppercase text-2xl">
+                  {t.fallbackTitle}
+                </p>
+                <p className="text-gray-300 text-sm mt-1">{t.fallbackText}</p>
+              </div>
+            )}
+          </div>
+          <div className="flex flex-wrap gap-3 justify-center">
             <a
-              href={googleReviewsLinks.writeReview}
+              href={mapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-5 py-3 rounded-xl bg-print-magenta text-white text-sm font-bold hover:bg-print-magenta-dark transition-colors inline-flex items-center gap-2"
+              className="px-5 py-3 rounded-xl bg-white text-print-ink text-sm font-bold hover:bg-gray-100 transition-colors"
             >
-              <BrandIcon name="reviews" className="w-4 h-4" />
-              {t.leave}
+              {t.seeAll}
             </a>
-          )}
+            {googleReviewsLinks.writeReview && (
+              <a
+                href={googleReviewsLinks.writeReview}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-5 py-3 rounded-xl bg-print-magenta text-white text-sm font-bold hover:bg-print-magenta-dark transition-colors inline-flex items-center gap-2"
+              >
+                <BrandIcon name="reviews" className="w-4 h-4" />
+                {t.leave}
+              </a>
+            )}
+          </div>
         </div>
-      </div>
 
-      {/* Tarjetas de reseñas */}
-      {reviews.length > 0 && (
-        <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {reviews.map((review, i) => (
-            <li
-              key={review.id}
-              className={`bg-white rounded-3xl p-6 shadow-sm border border-gray-100 border-t-4 flex flex-col ${
-                i % 2 === 0 ? "border-t-print-magenta" : "border-t-print-cyan"
-              }`}
-            >
-              <div className="flex items-center gap-3">
-                {review.photo ? (
-                  // Foto de perfil servida por Google; se usa tal cual.
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={review.photo}
-                    alt=""
-                    referrerPolicy="no-referrer"
-                    className="w-11 h-11 rounded-full object-cover"
-                  />
-                ) : (
-                  <span className="w-11 h-11 rounded-full bg-print-cyan text-white font-bold flex items-center justify-center">
-                    {review.author.charAt(0)}
-                  </span>
-                )}
-                <div className="min-w-0">
-                  {review.authorUrl ? (
-                    <a
-                      href={review.authorUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-bold text-print-ink hover:underline block truncate"
-                    >
-                      {review.author}
-                    </a>
+        {/* Tarjetas de reseñas */}
+        {reviews.length > 0 && (
+          // Flex centrado: con 1 o 2 reseñas las tarjetas quedan al centro, sin hueco a la derecha.
+          <ul className="flex flex-wrap justify-center gap-6">
+            {reviews.map((review, i) => (
+              <li
+                key={review.id}
+                className={`w-full md:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] bg-white rounded-3xl p-6 shadow-sm border border-gray-100 border-t-4 flex flex-col ${
+                  i % 2 === 0 ? "border-t-print-magenta" : "border-t-print-cyan"
+                }`}
+              >
+                <div className="flex items-center gap-3">
+                  {review.photo ? (
+                    // Foto de perfil servida por Google; se usa tal cual.
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={review.photo}
+                      alt={review.author}
+                      referrerPolicy="no-referrer"
+                      className="w-11 h-11 rounded-full object-cover"
+                    />
                   ) : (
-                    <p className="font-bold text-print-ink truncate">
-                      {review.author}
-                    </p>
+                    <span className="w-11 h-11 rounded-full bg-print-cyan text-white font-bold flex items-center justify-center">
+                      {review.author.charAt(0)}
+                    </span>
                   )}
-                  <p className="text-xs text-gray-500">{review.time}</p>
+                  <div className="min-w-0">
+                    {review.authorUrl ? (
+                      <a
+                        href={review.authorUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-bold text-print-ink hover:underline block truncate"
+                      >
+                        {review.author}
+                      </a>
+                    ) : (
+                      <p className="font-bold text-print-ink truncate">
+                        {review.author}
+                      </p>
+                    )}
+                    <p className="text-xs text-gray-500">{review.time}</p>
+                  </div>
+                  <GoogleLogo className="w-5 h-5 ml-auto shrink-0" />
                 </div>
-                <GoogleLogo className="w-5 h-5 ml-auto shrink-0" />
-              </div>
-              <div className="mt-3">
-                <Stars value={review.rating} label={t.of5} size="w-4 h-4" />
-              </div>
-              {review.text && (
-                <p className="text-print-dark text-sm leading-relaxed mt-3 line-clamp-6">
-                  {review.text}
-                </p>
-              )}
-            </li>
-          ))}
-        </ul>
-      )}
+                <div className="mt-3">
+                  <Stars value={review.rating} label={t.of5} size="w-4 h-4" />
+                </div>
+                {review.text && (
+                  <p className="text-print-dark text-sm leading-relaxed mt-3 line-clamp-6">
+                    {review.text}
+                  </p>
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
     </section>
   );
 }

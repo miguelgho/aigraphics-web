@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { BUSINESS_HOURS } from "@/lib/site";
 import BrandIcon from "@/components/BrandIcon";
+import { contactParams } from "@/components/Analytics";
 
 // Botón de cotización: abre una mini-ventana para elegir cómo contactarnos
 // (llamada, mensaje de texto o WhatsApp). El "message" llega listo en el texto y en WhatsApp.
@@ -21,7 +22,7 @@ const sizes = {
   sm: "px-4 py-2 text-xs rounded-lg gap-1.5",
   md: "px-5 py-3 text-sm rounded-xl gap-2",
   lg: "px-7 py-4 text-base rounded-xl gap-2",
-  xl: "px-9 py-5 text-lg rounded-2xl gap-2.5",
+  xl: "px-9 py-5 text-lg rounded-xl gap-2.5",
 };
 
 const copy = {
@@ -119,10 +120,11 @@ export default function QuoteButton({
     return () => document.removeEventListener("keydown", onKey);
   }, [open]);
 
-  const openChooser = () => {
+  const openChooser = (e) => {
     setOpen(true);
     if (typeof window.gtag === "function") {
       window.gtag("event", "quote_open", {
+        ...contactParams(e.currentTarget),
         button_label: label,
         language: lang,
       });

@@ -17,8 +17,8 @@ const copy = {
     ctaMsg: "Hi Ai Graphics, I'd like information about website design.",
     seePrices: "See pricing",
     desktopAlt: "Ai Graphics website on a computer",
-    desktopShot: "/diseno-web/ejemplo-escritorio-en.webp",
-    mobileShot: "/diseno-web/ejemplo-celular-en.webp",
+    desktopShot: "/diseno-web/ejemplo-escritorio-en-2026.webp",
+    mobileShot: "/diseno-web/ejemplo-celular-en-2026.webp",
     mobileAlt: "Ai Graphics website on a phone",
     promoTitle: "Launch promo: website for $399.99",
     promoText:
@@ -164,8 +164,8 @@ const copy = {
       "Hola Ai Graphics, quiero información sobre el diseño de páginas web.",
     seePrices: "Ver precios",
     desktopAlt: "Página web de Ai Graphics en computadora",
-    desktopShot: "/diseno-web/ejemplo-escritorio-es.webp",
-    mobileShot: "/diseno-web/ejemplo-celular-es.webp",
+    desktopShot: "/diseno-web/ejemplo-escritorio-es-2026.webp",
+    mobileShot: "/diseno-web/ejemplo-celular-es-2026.webp",
     mobileAlt: "Página web de Ai Graphics en celular",
     promoTitle: "Promo de lanzamiento: página web a $399.99",
     promoText:
@@ -306,8 +306,8 @@ export const webDesignMetadata = (lang) =>
     description: copy[lang].metaDescription,
     image:
       lang === "en"
-        ? "/diseno-web/ejemplo-escritorio-en.webp"
-        : "/diseno-web/ejemplo-escritorio-es.webp",
+        ? "/diseno-web/ejemplo-escritorio-en-2026.webp"
+        : "/diseno-web/ejemplo-escritorio-es-2026.webp",
   });
 
 export default function WebDesignView({ lang }) {
@@ -405,7 +405,7 @@ export default function WebDesignView({ lang }) {
       {/* Paquetes */}
       <section
         id="precios"
-        className="max-w-7xl mx-auto px-4 sm:px-6 py-16 scroll-mt-24"
+        className="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16 scroll-mt-24"
       >
         <div className="text-center mb-12">
           <h2 className="font-display font-bold uppercase text-print-cyan text-4xl md:text-5xl">
@@ -524,7 +524,7 @@ export default function WebDesignView({ lang }) {
       </section>
 
       {/* Proceso */}
-      <section className="bg-white py-16 px-4 sm:px-6">
+      <section className="bg-white py-12 sm:py-16 px-4 sm:px-6">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-12">
             <h2 className="font-display font-bold uppercase text-print-cyan text-4xl md:text-5xl">
@@ -561,7 +561,7 @@ export default function WebDesignView({ lang }) {
       </section>
 
       {/* Ejemplos */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-16">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
         <div className="text-center mb-10">
           <h2 className="font-display font-bold uppercase text-print-cyan text-4xl md:text-5xl">
             {t.examplesTitle}
@@ -623,7 +623,7 @@ export default function WebDesignView({ lang }) {
       </section>
 
       {/* Preguntas frecuentes */}
-      <section className="bg-white py-16 px-4 sm:px-6">
+      <section className="bg-white py-12 sm:py-16 px-4 sm:px-6">
         <div className="max-w-4xl mx-auto">
           <h2 className="font-display font-bold uppercase text-print-cyan text-4xl md:text-5xl text-center">
             {t.faqTitle}

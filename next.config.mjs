@@ -13,6 +13,14 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      // Sin "www" → con "www", con 301 (por si el dominio sin www llega a la app en vez de
+      // redirigirse en Vercel > Domains).
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "aigraphicsfl.com" }],
+        destination: "https://www.aigraphicsfl.com/:path*",
+        statusCode: 301,
+      },
       ...spanishMoves.map(([source, destination]) => ({
         source,
         destination,
@@ -21,6 +29,8 @@ const nextConfig = {
     ];
   },
   images: {
+    // Sin versiones de más de 1600 px: las fotos de trabajos no las necesitan y pesarían de más.
+    deviceSizes: [640, 750, 828, 1080, 1200, 1600],
     remotePatterns: [
       {
         protocol: "https",

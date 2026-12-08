@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import ProductCatalog from "@/components/ProductCatalog";
 import QuoteButton from "@/components/QuoteButton";
 import BrandIcon from "@/components/BrandIcon";
+import SectionHeading, { SECTION } from "@/components/SectionHeading";
+import { FaqList } from "@/components/FAQSection";
 import { getCategories, getProductBySlug, getProducts } from "@/data/products";
 import { getTrabajos } from "@/sanity/trabajos";
 import { SITE_URL } from "@/lib/site";
@@ -50,6 +52,11 @@ const copy = {
     ],
     startOrder: "Start my order",
     related: "You may also like",
+    stylesTitle: "Shirts we work with",
+    stylesNote:
+      "These are the styles our customers order the most. Ask us about colors, sizes and other brands.",
+    usesTitle: "Great for",
+    faqTitle: "Questions about this product",
   },
   es: {
     places: [" en Homestead y Miami", " en Homestead", ""],
@@ -84,6 +91,11 @@ const copy = {
     ],
     startOrder: "Empezar mi pedido",
     related: "También te puede interesar",
+    stylesTitle: "Camisetas con las que trabajamos",
+    stylesNote:
+      "Son los modelos que más piden nuestros clientes. Pregúntanos por colores, tallas y otras marcas.",
+    usesTitle: "Ideal para",
+    faqTitle: "Preguntas sobre este producto",
   },
 };
 
@@ -163,6 +175,19 @@ export default async function ProductView({ slug, lang }) {
     ...(category ? [[category.name, categoryPath(category.id, lang)]] : []),
     [product.name, productPath(product, lang)],
   ];
+  const faqs = product.faqs?.[lang] ?? [];
+  const faqSchema = faqs.length
+    ? {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: faqs.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+      }
+    : null;
+
   const breadcrumbSchema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -179,12 +204,17 @@ export default async function ProductView({ slug, lang }) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify([serviceSchema, breadcrumbSchema]),
+          __html: JSON.stringify(
+            [serviceSchema, breadcrumbSchema, faqSchema].filter(Boolean),
+          ),
         }}
       />
 
       {/* Encabezado del producto */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-14">
+      <section
+        data-cta-area="product_page"
+        className="max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-12 sm:pb-16"
+      >
         <nav className="text-sm text-gray-500 mb-8" aria-label={t.breadcrumb}>
           <Link
             href={path("home", lang)}
@@ -278,17 +308,54 @@ export default async function ProductView({ slug, lang }) {
         </div>
       </section>
 
+      {/* Modelos de prenda y usos (solo los productos que los tienen) */}
+      {(product.styles || product.uses) && (
+        <section className={SECTION}>
+          <div className="max-w-7xl mx-auto">
+            {product.styles && (
+              <>
+                <SectionHeading title={t.stylesTitle} subtitle={t.stylesNote} />
+                <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                  {product.styles.map((style) => (
+                    <li
+                      key={style.code}
+                      className="bg-white rounded-3xl p-6 border border-gray-100 shadow-sm"
+                    >
+                      <h3 className="font-bold text-print-ink">{style.code}</h3>
+                      <p className="text-sm text-print-dark mt-2 leading-relaxed">
+                        {style[lang]}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+            {product.uses && (
+              <div className="mt-12 text-center">
+                <h3 className="font-display font-bold uppercase text-print-ink text-2xl md:text-3xl">
+                  {t.usesTitle}
+                </h3>
+                <ul className="flex flex-wrap justify-center gap-2 mt-5">
+                  {product.uses[lang].map((use) => (
+                    <li
+                      key={use}
+                      className="px-4 py-2 rounded-full bg-white border border-gray-200 text-sm font-semibold text-print-dark"
+                    >
+                      {use}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        </section>
+      )}
+
       {/* Galería */}
       {photos.length > 1 && (
-        <section className="bg-white py-14 px-4 sm:px-6">
+        <section className={`bg-white ${SECTION}`}>
           <div className="max-w-7xl mx-auto">
-            <h2 className="font-display font-bold uppercase text-print-cyan text-3xl md:text-4xl text-center">
-              {t.gallery}
-            </h2>
-            <span
-              className="brand-swoosh w-40 max-w-full mx-auto mt-2 mb-10"
-              aria-hidden="true"
-            />
+            <SectionHeading title={t.gallery} />
             <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
               {photos.map((photo) => (
                 <div
@@ -310,15 +377,9 @@ export default async function ProductView({ slug, lang }) {
       )}
 
       {/* Cómo pedir */}
-      <section className="py-14 px-4 sm:px-6">
+      <section className={SECTION}>
         <div className="max-w-5xl mx-auto">
-          <h2 className="font-display font-bold uppercase text-print-cyan text-3xl md:text-4xl text-center">
-            {t.howTitle}
-          </h2>
-          <span
-            className="brand-swoosh w-40 max-w-full mx-auto mt-2 mb-10"
-            aria-hidden="true"
-          />
+          <SectionHeading title={t.howTitle} />
           <ol className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {t.steps.map((step, i) => (
               <li
@@ -352,6 +413,13 @@ export default async function ProductView({ slug, lang }) {
           </div>
         </div>
       </section>
+
+      {faqs.length > 0 && (
+        <section className={`bg-white ${SECTION}`}>
+          <SectionHeading title={t.faqTitle} />
+          <FaqList faqs={faqs} />
+        </section>
+      )}
 
       {related.length > 0 && (
         <div className="bg-white">
