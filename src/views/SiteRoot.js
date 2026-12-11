@@ -39,7 +39,7 @@ export const rootMetadata = (lang) => ({
   // Verificación del perfil de negocio en ChatGPT (etiqueta <meta> en el <head>).
   other: {
     "business-profile-verification":
-      "-pNOD7pWb2tvyxL2RwR7byeM6cxocIirOd8HnauiSP4",
+      "-pNOD7pWb2tvyxL2RwR7byeM6cxocIir0d8HnauiSP4",
   },
 });
 
