@@ -10,7 +10,7 @@ const copy = {
   en: {
     metaTitle: "Contact Us & Get a Free Quote in Homestead | Ai Graphics",
     metaDescription:
-      "Tell us about your uniforms, embroidery, DTF, signs or website project and we'll reply within 24 hours.",
+      "Free quote for custom uniforms, embroidery, banners and signs in Homestead, FL. Send us your logo and we'll reply within 24 hours.",
     back: "← Back to home",
     title1: "Get your",
     title2: "quote",

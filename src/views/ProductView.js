@@ -123,7 +123,9 @@ export function productMetadata(slug, lang) {
     lang,
     paths: { en: productPath(product, "en"), es: productPath(product, "es") },
     title: metaTitle(product.shortName ?? product.name, lang),
-    description: metaDescription(product.description, lang),
+    // Descripción propia para Google si el producto la tiene; si no, la del producto.
+    description:
+      product.metaDescription ?? metaDescription(product.description, lang),
     image: product.coverImage,
   });
 }
