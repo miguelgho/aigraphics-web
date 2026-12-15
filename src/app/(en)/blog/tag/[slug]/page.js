@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import SectionHeading, { SECTION } from "@/components/SectionHeading";
 import { ArticleCard } from "../../components/ArticleCard";
 import { BLOG_BASE_PATH, SITE_NAME, SITE_URL } from "../../constants";
-import { blog, hasBlogKey } from "../../lib/blog-client";
+import { getArticlesByTag, hasBlogKey } from "../../lib/blog-client";
 
 export const revalidate = 3600;
 
@@ -25,7 +25,7 @@ export default async function TagPage({ params }) {
   const { slug } = await params;
   if (!hasBlogKey) notFound();
   // Si la API falla aquí se deja el error (no se guarda): así no queda un "no encontrado" guardado por una hora.
-  const articles = await blog.getArticlesByTag(slug);
+  const articles = await getArticlesByTag(slug);
   if (articles.length === 0) {
     notFound();
   }

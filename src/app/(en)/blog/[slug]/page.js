@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { TagList } from "../components/TagList";
 import { BLOG_BASE_PATH, SITE_NAME, SITE_URL } from "../constants";
 import { formatDate } from "../format";
-import { blog, hasBlogKey } from "../lib/blog-client";
+import { getArticle, hasBlogKey, keywordsOf } from "../lib/blog-client";
 import "../blog-content.css";
 
 export const revalidate = 3600;
@@ -17,7 +17,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   if (!hasBlogKey) return {};
-  const article = await blog.getArticleBySlug(slug);
+  const article = await getArticle(slug);
   if (!article || !article.published) {
     return {};
   }
@@ -45,7 +45,7 @@ export async function generateMetadata({ params }) {
 export default async function ArticlePage({ params }) {
   const { slug } = await params;
   if (!hasBlogKey) notFound();
-  const article = await blog.getArticleBySlug(slug);
+  const article = await getArticle(slug);
   if (!article || !article.published) {
     notFound();
   }
@@ -71,13 +71,11 @@ export default async function ArticlePage({ params }) {
           {/* content_html ya trae el JSON-LD y el <h1> con el título: se muestra tal cual. */}
           <div
             className="blog-content"
-            dangerouslySetInnerHTML={{ __html: article.content_html }}
+            dangerouslySetInnerHTML={{ __html: article.content_html ?? "" }}
           />
 
           <footer className="mt-10 border-t border-gray-100 pt-6">
-            <TagList
-              keywords={[article.seedKeyword ?? "", ...article.keywords]}
-            />
+            <TagList keywords={keywordsOf(article)} />
           </footer>
         </article>
       </div>
