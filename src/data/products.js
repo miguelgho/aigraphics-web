@@ -15,6 +15,7 @@ export const productData = [
   // ==================== 1. IMPRESIÓN DTF ====================
   // Lo que más se vende (ventas Square + sistema de pedidos, 2026).
   // "styles", "uses" y "faqs" son secciones extra que solo muestran los productos que las tienen.
+  // "metaDescription" (opcional) es la descripción para Google; si falta, se usa "description".
   {
     id: "performance-shirts",
     featured: true,
@@ -340,6 +341,8 @@ export const productData = [
     ],
     en: {
       slug: "perforated-window-film",
+      metaDescription:
+        "Perforated window film for storefronts and vehicle rear windows in Homestead, FL. See out from inside while your full-color ad shows outside.",
       name: "Perforated Window Film for Storefronts & Vehicles",
       shortName: "Perforated Window Film",
       tagline: "One-way vision for windows and car glass",
@@ -366,6 +369,8 @@ export const productData = [
     gallery: ["/window.webp"],
     en: {
       slug: "storefront-window-vinyl",
+      metaDescription:
+        "Custom storefront window vinyl in Homestead, FL: cut lettering, business hours, promotions and decorative graphics. Free quote and mockup.",
       name: "Storefront & Window Vinyl Graphics",
       tagline: "High-impact graphics for your business",
       description:
@@ -431,6 +436,8 @@ export const productData = [
     },
     es: {
       slug: "letreros-coroplast-pvc",
+      metaDescription:
+        "Letreros de Coroplast para jardines e inmobiliarias y placas rígidas de PVC con laminado UV para negocios en Homestead, FL.",
       name: "Letreros en Coroplast y PVC Rígido",
       tagline: "Señalética exterior resistente al agua y sol",
       description:
@@ -560,6 +567,8 @@ export const productData = [
     },
     es: {
       slug: "tazas-promocionales",
+      metaDescription:
+        "Tazas de cerámica sublimadas y cristalería personalizada para regalos corporativos y ocasiones especiales en Homestead, FL.",
       name: "Tazas y Artículos Promocionales",
       tagline: "Sublimación y cristalería para regalos y marcas",
       description:
