@@ -51,7 +51,7 @@ const copy = {
   es: {
     metaTitle: "Contacto y Cotización Gratis en Homestead | Ai Graphics",
     metaDescription:
-      "Cuéntanos tu proyecto de uniformes, bordados, DTF, letreros o diseño web y te respondemos en menos de 24 horas.",
+      "Cotización gratis de uniformes, bordados, banners y letreros en Homestead, FL. Envíanos tu logo y te respondemos en menos de 24 horas.",
     back: "← Volver al inicio",
     title1: "Pide tu",
     title2: "cotización",
