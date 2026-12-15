@@ -1,6 +1,7 @@
 import { getProducts } from "@/data/products";
 import { ROUTES, absoluteUrl, productPath } from "@/lib/i18n";
 import {
+  BLOG_ADDED,
   PAGE_UPDATED,
   PRODUCTS_UPDATED,
   PRODUCT_UPDATED,
@@ -53,6 +54,12 @@ export default async function sitemap() {
           : latest(PAGE_UPDATED[page]),
       ),
     ),
+    // Página del blog (solo en inglés); los artículos están en /blog/sitemap.xml.
+    {
+      url: absoluteUrl("/blog"),
+      lastModified: latest(BLOG_ADDED),
+      priority: 0.7,
+    },
     ...getProducts("en").flatMap((product) =>
       entry(
         { en: productPath(product, "en"), es: productPath(product, "es") },

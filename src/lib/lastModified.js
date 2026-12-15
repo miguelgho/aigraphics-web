@@ -2,18 +2,20 @@
 // Cuando cambies el contenido de una página, actualiza su fecha aquí (AAAA-MM-DD).
 // Las fotos subidas en /studio se suman solas: el sitemap usa la fecha más reciente.
 export const PAGE_UPDATED = {
-  home: "2026-12-01",
-  products: "2026-12-01",
+  home: "2026-12-07",
+  products: "2026-12-07",
   portfolio: "2026-11-10",
   workshop: "2026-11-03",
   webDesign: "2026-11-12",
-  contact: "2026-12-01",
+  contact: "2026-12-07",
 };
 
 // Páginas de producto: fecha general del catálogo, salvo los que tengan la suya.
-export const PRODUCTS_UPDATED = "2026-11-13";
+export const PRODUCTS_UPDATED = "2026-12-07";
+// Día en que se agregó el blog (la lista de artículos está en /blog/sitemap.xml).
+export const BLOG_ADDED = "2026-12-15";
+
 export const PRODUCT_UPDATED = {
-  "performance-shirts": "2026-11-13",
 };
 
 // La fecha más reciente entre la fija y las de las fotos subidas.
