@@ -68,6 +68,7 @@ const copy = {
       { page: "portfolio", label: "Portfolio" },
       { page: "workshop", label: "Workshop", long: "Our Workshop" },
       { faqs: true, label: "FAQs", long: "Frequently Asked Questions" },
+      { href: "/blog", label: "Blog" },
       { page: "contact", label: "Contact" },
     ],
   },
@@ -125,6 +126,7 @@ const copy = {
       { page: "portfolio", label: "Portafolio" },
       { page: "workshop", label: "Taller", long: "Nuestro Taller" },
       { faqs: true, label: "FAQs", long: "Preguntas Frecuentes" },
+      { href: "/blog", label: "Blog" },
       { page: "contact", label: "Contacto" },
     ],
   },
@@ -193,7 +195,7 @@ export default function Navbar({ lang = "en" }) {
   const services = t.menu.map((s) => ({ ...s, href: menuHref(s) }));
   const links = t.links.map((l) => ({
     ...l,
-    href: l.faqs ? faqsPath(lang) : path(l.page, lang),
+    href: l.href ?? (l.faqs ? faqsPath(lang) : path(l.page, lang)),
   }));
 
   const [isOpen, setIsOpen] = useState(false);

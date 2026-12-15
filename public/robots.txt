@@ -3,3 +3,4 @@ Allow: /
 Disallow: /studio
 
 Sitemap: https://www.aigraphicsfl.com/sitemap.xml
+Sitemap: https://www.aigraphicsfl.com/blog/sitemap.xml
