@@ -21,6 +21,7 @@ const copy = {
     productsNav: "All products",
     more: "Ai Graphics",
     pages: [
+      ["embroidery", "Embroidery in Homestead"],
       ["portfolio", "Portfolio"],
       ["workshop", "Our Workshop in Homestead"],
       ["webDesign", "Website Design"],
@@ -43,6 +44,7 @@ const copy = {
     productsNav: "Todos los productos",
     more: "Ai Graphics",
     pages: [
+      ["embroidery", "Bordados en Homestead"],
       ["portfolio", "Portafolio"],
       ["workshop", "Nuestro Taller en Homestead"],
       ["webDesign", "Diseño de Páginas Web"],
