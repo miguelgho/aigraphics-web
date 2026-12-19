@@ -20,6 +20,7 @@ const priorities = {
   workshop: 0.7,
   webDesign: 0.8,
   contact: 0.5,
+  embroidery: 0.8,
 };
 
 export default async function sitemap() {

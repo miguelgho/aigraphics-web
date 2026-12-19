@@ -3,6 +3,10 @@ import SectionHeading, { SECTION } from "@/components/SectionHeading";
 const faqs = {
   en: [
     {
+      q: "Do you have a uniform store in Homestead?",
+      a: "Ai Graphics is a custom uniform shop based in Homestead, FL. We make work and school uniforms to order, with your logo embroidered or printed, instead of selling off the rack. Our workshop is home-based, so pickups and visits are by appointment, and we also deliver across South Florida.",
+    },
+    {
       q: "Can you add custom embroidery to company uniforms like polos and hats?",
       a: "Yes. We do precise computerized embroidery on company uniforms, polos, all kinds of hats and work hoodies. We add your company logo or name with a professional, long-lasting finish. If your artwork isn't ready, we can help with the design, vectorizing and embroidery digitizing.",
     },
@@ -40,6 +44,10 @@ const faqs = {
     },
   ],
   es: [
+    {
+      q: "¿Tienen tienda de uniformes en Homestead?",
+      a: "Ai Graphics es un taller de uniformes personalizados en Homestead, FL. Hacemos uniformes de trabajo y escolares por pedido, con tu logo bordado o estampado, en lugar de vender prendas ya hechas. El taller funciona en casa, así que las recogidas y visitas son con cita, y también entregamos en el sur de Florida.",
+    },
     {
       q: "¿Pueden agregar bordado personalizado a uniformes de empresa, como polos y gorras?",
       a: "Sí, realizamos bordado computarizado de alta precisión para uniformes corporativos, polos, todo tipo de gorras y enguatadas de trabajo. Agregamos el logotipo o nombre de tu empresa con acabado profesional y duradero. Si no tienes tu arte listo, te ayudamos con el diseño, vectorización y digitalización del bordado.",

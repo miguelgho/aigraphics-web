@@ -52,6 +52,8 @@ const copy = {
     ],
     startOrder: "Start my order",
     related: "You may also like",
+    embroideryLink:
+      "Embroidery in Homestead: minimums, turnaround and how to order →",
     stylesTitle: "Shirts we work with",
     stylesNote:
       "These are the styles our customers order the most. Ask us about colors, sizes and other brands.",
@@ -91,6 +93,7 @@ const copy = {
     ],
     startOrder: "Empezar mi pedido",
     related: "También te puede interesar",
+    embroideryLink: "Bordados en Homestead: mínimos, tiempos y cómo pedir →",
     stylesTitle: "Camisetas con las que trabajamos",
     stylesNote:
       "Son los modelos que más piden nuestros clientes. Pregúntanos por colores, tallas y otras marcas.",
@@ -290,6 +293,14 @@ export default async function ProductView({ slug, lang }) {
                 </li>
               ))}
             </ul>
+            {product.category === "embroidery" && (
+              <Link
+                href={path("embroidery", lang)}
+                className="inline-block mt-5 text-sm font-bold text-print-cyan-dark underline underline-offset-4 decoration-print-cyan/40 hover:text-print-magenta-dark"
+              >
+                {t.embroideryLink}
+              </Link>
+            )}
           </div>
           <div className="relative mx-3">
             <span className="absolute -top-3 -left-3 w-5 h-5 border-t-2 border-l-2 border-print-ink/40" />
