@@ -8,6 +8,10 @@ const client = isSanityConfigured
 
 const builder = client ? createImageUrlBuilder(client) : null;
 
+// Una foto nueva sale en la página en 24 horas como máximo. Con menos tiempo, los robots que
+// visitan el sitio hacen que las páginas se armen de nuevo a cada rato y se gasta el uso de Vercel.
+const REVALIDATE_SECONDS = 86400;
+
 const TRABAJOS_QUERY = `*[_type == "trabajo" && count(fotos) > 0]
   | order(destacado desc, fecha desc, _createdAt desc) {
     _id, _updatedAt, titulo, tituloEn, categoria, producto, descripcion, descripcionEn,
@@ -23,7 +27,7 @@ export async function getTrabajos(lang = "es") {
     const docs = await client.fetch(
       TRABAJOS_QUERY,
       {},
-      { next: { revalidate: 60 } },
+      { next: { revalidate: REVALIDATE_SECONDS } },
     );
     return docs.map((doc) => ({
       id: doc._id,
@@ -49,6 +53,9 @@ export async function getTrabajos(lang = "es") {
     }));
   } catch (error) {
     console.error("No se pudieron cargar los trabajos de Sanity:", error);
+    // Al publicar el sitio se sigue sin ellas. Después, el error deja puesta la página anterior,
+    // para no quedarse 24 horas sin las fotos por una falla de un momento.
+    if (process.env.NEXT_PHASE !== "phase-production-build") throw error;
     return [];
   }
 }
