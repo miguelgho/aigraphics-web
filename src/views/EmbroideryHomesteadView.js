@@ -31,18 +31,18 @@ const copy = {
   en: {
     metaTitle: "Custom Embroidery in Homestead, FL | Ai Graphics",
     metaDescription:
-      "Custom embroidery in Homestead, FL for polos, work shirts, hats and school uniforms. No minimum order, 3–5 business days and free quotes.",
+      "Custom embroidery in Homestead, FL for polos, work shirts, hats and school uniforms. 6-piece minimum, 3–5 business days and free quotes.",
     home: "Home",
     breadcrumb: "Breadcrumb",
     tagline: "Local embroidery shop",
     title: "Custom Embroidery in Homestead, FL",
     answer:
-      "Ai Graphics embroiders company logos and names on polos, work shirts, hats and school uniforms from our workshop in Homestead. There is no minimum order, standard production takes 3 to 5 business days, and you pick up by appointment or we ship to you.",
+      "Ai Graphics embroiders company logos and names on polos, work shirts, hats and school uniforms from our workshop in Homestead. The minimum is 6 pieces per garment, in any mix of sizes and colors, standard production takes 3 to 5 business days, and you pick up by appointment or we ship to you.",
     cta: "Get a Free Quote",
     ctaMsg: "Hi Ai Graphics, I'd like a quote for embroidery.",
     orCall: "or call",
     bullets: [
-      "No minimum order",
+      "6-piece minimum",
       "3–5 business days",
       "Rush in 24–48 h",
       "Pickup by appointment or shipping",
@@ -64,7 +64,7 @@ const copy = {
     facts: [
       [
         "Minimum order",
-        "None on apparel: from a single piece to your whole team.",
+        "6 pieces per garment, hats included. You can mix sizes and colors.",
       ],
       [
         "Turnaround",
@@ -89,7 +89,7 @@ const copy = {
       },
       {
         q: "Is there a minimum order for embroidery?",
-        a: "No. We embroider from a single piece or sample up to full orders for your whole team.",
+        a: "Yes. The minimum is 6 pieces per garment, and you can mix sizes and colors within those 6. Hats have the same minimum of 6.",
       },
       {
         q: "How long does an embroidery order take?",
@@ -111,18 +111,18 @@ const copy = {
   es: {
     metaTitle: "Bordados Personalizados en Homestead, FL | Ai Graphics",
     metaDescription:
-      "Bordados personalizados en Homestead, FL para polos, camisas de trabajo, gorras y uniformes escolares. Sin mínimo, 3 a 5 días hábiles y cotización gratis.",
+      "Bordados personalizados en Homestead, FL para polos, camisas de trabajo, gorras y uniformes escolares. Mínimo 6 piezas, 3 a 5 días hábiles y cotización gratis.",
     home: "Inicio",
     breadcrumb: "Ruta",
     tagline: "Taller de bordados local",
     title: "Bordados Personalizados en Homestead, FL",
     answer:
-      "Ai Graphics borda logos y nombres de empresa en polos, camisas de trabajo, gorras y uniformes escolares desde nuestro taller en Homestead. No hay pedido mínimo, la producción normal tarda de 3 a 5 días hábiles y recoges con cita o te lo enviamos.",
+      "Ai Graphics borda logos y nombres de empresa en polos, camisas de trabajo, gorras y uniformes escolares desde nuestro taller en Homestead. El mínimo es de 6 piezas por prenda, mezclando tallas y colores, la producción normal tarda de 3 a 5 días hábiles y recoges con cita o te lo enviamos.",
     cta: "Cotiza gratis",
     ctaMsg: "Hola Ai Graphics, quiero cotizar un bordado.",
     orCall: "o llama al",
     bullets: [
-      "Sin pedido mínimo",
+      "Mínimo 6 piezas",
       "3–5 días hábiles",
       "Rush en 24–48 h",
       "Recogida con cita o envío",
@@ -145,7 +145,7 @@ const copy = {
     facts: [
       [
         "Pedido mínimo",
-        "Ninguno en prendas: desde una sola pieza hasta todo tu equipo.",
+        "6 piezas por prenda, también en gorras. Puedes mezclar tallas y colores.",
       ],
       [
         "Tiempo de entrega",
@@ -170,7 +170,7 @@ const copy = {
       },
       {
         q: "¿Hay pedido mínimo para bordados?",
-        a: "No. Bordamos desde una sola pieza o muestra hasta pedidos completos para todo tu equipo.",
+        a: "Sí. El mínimo es de 6 piezas por prenda, y puedes mezclar tallas y colores dentro de esas 6. Las gorras tienen el mismo mínimo de 6.",
       },
       {
         q: "¿Cuánto tarda un pedido de bordado?",

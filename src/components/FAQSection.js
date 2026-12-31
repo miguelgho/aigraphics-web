@@ -23,8 +23,8 @@ const faqs = {
       a: "It's one of our specialties. We customize complete matching sets (polos, hoodies, hats and t-shirts) with the same brand look, using embroidery or DTF printing, whichever you prefer.",
     },
     {
-      q: "Is there a minimum order for work uniforms, or can I order a single piece?",
-      a: "For uniforms and apparel we're fully flexible: we can do single pieces or samples all the way up to full orders for your whole team. Some products like stickers or stationery have specific minimums; contact us and we'll gladly advise you on your project.",
+      q: "Is there a minimum order for work uniforms?",
+      a: "Yes. The minimum is 6 pieces per garment, and you can mix sizes and colors within those 6. Hats have the same minimum of 6. Some products like stickers or stationery have specific minimums; contact us and we'll gladly advise you on your project.",
     },
     {
       q: "What is the turnaround time, and can I request a rush order?",
@@ -65,8 +65,8 @@ const faqs = {
       a: "Es una de nuestras especialidades. Confeccionamos y personalizamos conjuntos completos a juego (polos, sudaderas con capucha, gorras y camisetas) con la misma identidad visual de tu marca, combinando bordado o impresión DTF según tu preferencia.",
     },
     {
-      q: "¿Tienen cantidad mínima de pedido para uniformes de trabajo o puedo ordenar una sola pieza?",
-      a: "En uniformes y prendas textiles ofrecemos total flexibilidad y podemos trabajar desde piezas individuales o muestras hasta pedidos completos para todo tu equipo. Para ciertos productos como stickers o papelería aplican mínimos específicos; contáctanos y con gusto te asesoramos según tu proyecto.",
+      q: "¿Tienen cantidad mínima de pedido para uniformes de trabajo?",
+      a: "Sí. El mínimo es de 6 piezas por prenda, y puedes mezclar tallas y colores dentro de esas 6. Las gorras tienen el mismo mínimo de 6. Para ciertos productos como stickers o papelería aplican mínimos específicos; contáctanos y con gusto te asesoramos según tu proyecto.",
     },
     {
       q: "¿Cuál es el tiempo de producción y puedo solicitar una orden urgente (Rush Order)?",
