@@ -79,7 +79,7 @@ Las fotos del portafolio y de las galerías de productos se suben desde el panel
 (por ejemplo `https://aigraphicsfl.com/studio`), sin tocar código.
 
 **Subir un trabajo:** entra a `/studio` → *Trabajo realizado* → **+** → escribe el título, elige la
-categoría, arrastra o toma las fotos → **Publicar**. Aparece en la página en ~1 minuto.
+categoría, arrastra o toma las fotos → **Publicar**. Aparece en la página en 24 horas como máximo.
 Marca *Destacado* para que salga primero, y elige un producto para que también se vea en su galería.
 Si llenas *Título en inglés*, la versión en inglés lo usa; si no, muestra el título en español.
 
