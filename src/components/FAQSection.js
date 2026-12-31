@@ -3,6 +3,10 @@ import SectionHeading, { SECTION } from "@/components/SectionHeading";
 const faqs = {
   en: [
     {
+      q: "Do you have a uniform store in Homestead?",
+      a: "Ai Graphics is a custom uniform shop based in Homestead, FL. We make work and school uniforms to order, with your logo embroidered or printed, instead of selling off the rack. Our workshop is home-based, so pickups and visits are by appointment, and we also deliver across South Florida.",
+    },
+    {
       q: "Can you add custom embroidery to company uniforms like polos and hats?",
       a: "Yes. We do precise computerized embroidery on company uniforms, polos, all kinds of hats and work hoodies. We add your company logo or name with a professional, long-lasting finish. If your artwork isn't ready, we can help with the design, vectorizing and embroidery digitizing.",
     },
@@ -19,8 +23,8 @@ const faqs = {
       a: "It's one of our specialties. We customize complete matching sets (polos, hoodies, hats and t-shirts) with the same brand look, using embroidery or DTF printing, whichever you prefer.",
     },
     {
-      q: "Is there a minimum order for work uniforms, or can I order a single piece?",
-      a: "For uniforms and apparel we're fully flexible: we can do single pieces or samples all the way up to full orders for your whole team. Some products like stickers or stationery have specific minimums; contact us and we'll gladly advise you on your project.",
+      q: "Is there a minimum order for work uniforms?",
+      a: "Yes. The minimum is 6 pieces per garment, and you can mix sizes and colors within those 6. Hats have the same minimum of 6. Some products like stickers or stationery have specific minimums; contact us and we'll gladly advise you on your project.",
     },
     {
       q: "What is the turnaround time, and can I request a rush order?",
@@ -41,6 +45,10 @@ const faqs = {
   ],
   es: [
     {
+      q: "¿Tienen tienda de uniformes en Homestead?",
+      a: "Ai Graphics es un taller de uniformes personalizados en Homestead, FL. Hacemos uniformes de trabajo y escolares por pedido, con tu logo bordado o estampado, en lugar de vender prendas ya hechas. El taller funciona en casa, así que las recogidas y visitas son con cita, y también entregamos en el sur de Florida.",
+    },
+    {
       q: "¿Pueden agregar bordado personalizado a uniformes de empresa, como polos y gorras?",
       a: "Sí, realizamos bordado computarizado de alta precisión para uniformes corporativos, polos, todo tipo de gorras y enguatadas de trabajo. Agregamos el logotipo o nombre de tu empresa con acabado profesional y duradero. Si no tienes tu arte listo, te ayudamos con el diseño, vectorización y digitalización del bordado.",
     },
@@ -57,8 +65,8 @@ const faqs = {
       a: "Es una de nuestras especialidades. Confeccionamos y personalizamos conjuntos completos a juego (polos, sudaderas con capucha, gorras y camisetas) con la misma identidad visual de tu marca, combinando bordado o impresión DTF según tu preferencia.",
     },
     {
-      q: "¿Tienen cantidad mínima de pedido para uniformes de trabajo o puedo ordenar una sola pieza?",
-      a: "En uniformes y prendas textiles ofrecemos total flexibilidad y podemos trabajar desde piezas individuales o muestras hasta pedidos completos para todo tu equipo. Para ciertos productos como stickers o papelería aplican mínimos específicos; contáctanos y con gusto te asesoramos según tu proyecto.",
+      q: "¿Tienen cantidad mínima de pedido para uniformes de trabajo?",
+      a: "Sí. El mínimo es de 6 piezas por prenda, y puedes mezclar tallas y colores dentro de esas 6. Las gorras tienen el mismo mínimo de 6. Para ciertos productos como stickers o papelería aplican mínimos específicos; contáctanos y con gusto te asesoramos según tu proyecto.",
     },
     {
       q: "¿Cuál es el tiempo de producción y puedo solicitar una orden urgente (Rush Order)?",

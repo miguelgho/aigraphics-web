@@ -11,6 +11,7 @@ export const ROUTES = {
   workshop: { en: "/workshop", es: "/es/taller" },
   webDesign: { en: "/web-design", es: "/es/diseno-web" },
   contact: { en: "/contact", es: "/es/contacto" },
+  embroidery: { en: "/embroidery-homestead", es: "/es/bordados-homestead" },
 };
 
 const CATEGORY_PARAM = { en: "category", es: "categoria" };

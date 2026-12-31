@@ -71,7 +71,7 @@ const copy = {
         title: "Rush 24–48 h",
         desc: "Standard production in 3–5 business days",
       },
-      { title: "No minimums", desc: "On uniforms, starting at one piece" },
+      { title: "6-piece minimum", desc: "Per garment, mix sizes and colors" },
       { title: "We can help", desc: "With designing or vectorizing your logo" },
       {
         title: "Local & nationwide",
@@ -93,7 +93,7 @@ const copy = {
     seeProducts: "Ver productos →",
     promises: [
       { title: "Rush 24–48 h", desc: "Producción normal en 3–5 días hábiles" },
-      { title: "Sin mínimos", desc: "En uniformes, desde una sola pieza" },
+      { title: "Mínimo 6 piezas", desc: "Por prenda, mezcla tallas y colores" },
       {
         title: "Te ayudamos",
         desc: "Con el diseño o vectorización de tu logo",

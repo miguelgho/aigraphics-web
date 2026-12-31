@@ -108,7 +108,7 @@ const copy = {
     facts: [
       { value: "3–5 days", label: "Standard production (business days)" },
       { value: "24–48 h", label: "Rush orders" },
-      { value: "No minimums", label: "On uniforms, starting at one piece" },
+      { value: "6-piece minimum", label: "Per garment, mix sizes and colors" },
       {
         value: "Local & nationwide",
         label: "Pickup by appointment in Homestead or shipping across the US",
@@ -194,7 +194,10 @@ const copy = {
     facts: [
       { value: "3–5 días", label: "Producción normal (hábiles)" },
       { value: "24–48 h", label: "Órdenes urgentes (Rush)" },
-      { value: "Sin mínimos", label: "En uniformes, desde una pieza" },
+      {
+        value: "Mínimo 6 piezas",
+        label: "Por prenda, mezcla tallas y colores",
+      },
       {
         value: "Local y nacional",
         label: "Recogida con cita en Homestead o envío a EE.UU.",

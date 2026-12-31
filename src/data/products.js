@@ -76,7 +76,7 @@ export const productData = [
         },
         {
           q: "Can I order one shirt for each employee with their name?",
-          a: "Yes. We do single pieces and full team orders, and we can add individual names on the sleeve or back.",
+          a: "Yes. The minimum is 6 shirts of the same style, in any mix of sizes and colors, and we can add each person's name on the sleeve or back.",
         },
         {
           q: "Long sleeve or short sleeve for working outside?",
@@ -90,7 +90,7 @@ export const productData = [
         },
         {
           q: "¿Puedo pedir una camiseta por empleado con su nombre?",
-          a: "Sí. Hacemos desde una pieza hasta pedidos completos para tu equipo, y podemos poner el nombre de cada persona en la manga o la espalda.",
+          a: "Sí. El mínimo es de 6 camisetas del mismo modelo, mezclando tallas y colores como quieras, y podemos poner el nombre de cada persona en la manga o la espalda.",
         },
         {
           q: "¿Manga larga o manga corta para trabajar al aire libre?",
